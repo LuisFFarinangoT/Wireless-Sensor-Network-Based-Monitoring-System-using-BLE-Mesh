@@ -55,7 +55,7 @@ static const char * NVS_KEY = "sensor_server";
 
         
 
-int8_t val()
+int8_t sensor_val1()
 {
     adc_chars = calloc(1, sizeof(esp_adc_cal_characteristics_t));
     esp_adc_cal_value_t val_type = esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_0, ADC_WIDTH_BIT_12, DEFAULT_VREF, adc_chars);
@@ -69,7 +69,7 @@ int8_t val()
     return voltage;
 
 }
-int8_t val1()
+int8_t sensor_val2()
 {
     adc_chars = calloc(1, sizeof(esp_adc_cal_characteristics_t));
     esp_adc_cal_value_t val_type = esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_0, ADC_WIDTH_BIT_12, DEFAULT_VREF, adc_chars);
@@ -234,8 +234,8 @@ static void prov_complete(uint16_t net_idx, uint16_t addr, uint8_t flags, uint32
     board_led_operation(LED_G, LED_OFF);
 
     /* Initialize the indoor and outdoor temperatures for each sensor.  */
-    net_buf_simple_add_u8(&sensor_data_0,val());
-    net_buf_simple_add_u8(&sensor_data_1,val1());
+    net_buf_simple_add_u8(&sensor_data_0,sensor_val1());
+    net_buf_simple_add_u8(&sensor_data_1,sensor_val2());
     store.net_idx = net_idx;
      ESP_LOGI(TAG, "Store, net_idx 0x%04x",
             net_idx );
@@ -675,8 +675,8 @@ static void example_ble_mesh_sensor_server_cb(esp_ble_mesh_sensor_server_cb_even
             
             net_buf_simple_reset(&sensor_data_0);
             net_buf_simple_reset(&sensor_data_1);
-            net_buf_simple_add_u8(&sensor_data_0, val());
-            net_buf_simple_add_u8(&sensor_data_1, val1());
+            net_buf_simple_add_u8(&sensor_data_0, sensor_val1());
+            net_buf_simple_add_u8(&sensor_data_1, sensor_val2());
             example_ble_mesh_send_sensor_status(param);
 
             break;
