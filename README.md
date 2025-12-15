@@ -15,7 +15,8 @@ Sensor data are obtained using ADC ESP32 internal module and send to a Real-time
 - pin 36
     - Present output voltage 0x005D
 - Every node has 2 sensor
-- Vcc is external   ![alt text](/Diagrams/ESP32_sensor_connection.png)
+- Vcc is external   
+![alt text](/Diagrams/ESP32_sensor_connection.png)
 ---
 ##  BLE Mesh implementation
 * Firmware for **Sensor Server** in a node
